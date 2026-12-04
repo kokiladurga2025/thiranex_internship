@@ -1,10 +1,13 @@
 import streamlit as st
 import joblib
+import os
 
-# Load trained model
-model = joblib.load("phishing_model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
+# Get the current project directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+# Load trained model files
+model = joblib.load(os.path.join(BASE_DIR, "phishing_model.pkl"))
+vectorizer = joblib.load(os.path.join(BASE_DIR, "vectorizer.pkl"))
 # Page settings
 st.set_page_config(
     page_title="Phishing Email Detector",
